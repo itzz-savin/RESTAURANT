@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed | Spice Garden{% endblock %}
+{% block content %}
+<section class="confirmation">
+  <div class="success-icon">✓</div><p class="eyebrow">ORDER RECEIVED</p><h1>Thank you, {{ customer.name }}!</h1>
+  <p>Your order has been saved successfully.</p>
+  <div class="receipt"><div><span>Order number</span><strong>{{ order.order_number }}</strong></div><div><span>Order status</span><strong>{{ order.status }}</strong></div><div><span>Total</span><strong>₹{{ '%.2f'|format(order.total_amount) }}</strong></div></div>
+  <a class="button" href="{{ url_for('index') }}">Back to menu</a>
+</section>
+{% endblock %}

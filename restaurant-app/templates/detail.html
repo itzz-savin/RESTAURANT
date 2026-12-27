@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ item.get('name', 'Menu item') }} | Spice Garden{% endblock %}
+{% block content %}
+<section class="detail-layout">
+  <a class="back-link" href="{{ url_for('index') }}">← Back to menu</a>
+  <div class="detail-card">
+    <div class="detail-image">{% if item.get('display_image_url') %}<img src="{{ item.display_image_url }}" alt="{{ item.get('name', 'Food') }}">{% else %}<div class="image-placeholder large">🍽️</div>{% endif %}</div>
+    <div class="detail-content">
+      <span class="category">{{ item.get('category', 'Chef special') }}</span>
+      <h1>{{ item.get('name', item.get('food_name', 'Menu item')) }}</h1>
+      <p class="detail-description">{{ item.get('description', item.get('short_description', 'Freshly prepared in our kitchen.')) }}</p>
+      <div class="facts">
+        {% if item.get('preparation_time') %}<div><small>PREPARATION</small><strong>{{ item.preparation_time }}</strong></div>{% endif %}
+        {% if item.get('availability') %}<div><small>AVAILABILITY</small><strong>{{ item.availability }}</strong></div>{% endif %}
+        {% if item.get('ingredients') %}<div><small>INGREDIENTS</small><strong>{{ item.ingredients | join(', ') if item.ingredients is sequence and item.ingredients is not string else item.ingredients }}</strong></div>{% endif %}
+      </div>
+      <div class="order-price">₹{{ item.get('price', '0') }}</div>
+      <form class="order-form" method="post" action="{{ url_for('place_order') }}">
+        <input type="hidden" name="food_id" value="{{ item.get('food_id', item.get('menu_id')) }}">
+        <h2>Place your order</h2>
+        <div class="form-grid">
+          <label>Full name<input name="name" required maxlength="120" autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone<input name="phone" required maxlength="30" autocomplete="tel"></label>
+          <label>Quantity<input name="quantity" type="number" min="1" max="20" value="1" required></label>
+          <label class="full">Delivery address<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+        </div>
+        <button class="button" type="submit">Confirm order</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
